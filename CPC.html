@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Otrabotka - Glass Design</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Твоя картинка на фоне */
+            background: url('https://i.pinimg.com/1200x/04/8f/f8/048ff8aedf678656c9b5455523a71a3b.jpg') no-repeat center/cover;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        /* Темная подложка */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5); /* Затемнение фона */
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        /* Само прозрачное модальное окно */
+        .modal {
+            /* Цвет фона с прозрачностью 0.2 (20%) */
+            background: rgba(255, 255, 255, 0.15); 
+            
+            /* Эффект размытия заднего плана */
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px); /* Для поддержки в Safari */
+            
+            /* Граница, чтобы окно не сливалось */
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: fade 0.3s ease;
+            color: white; /* Белый текст для контраста */
+        }
+
+        @keyframes fade {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        h3 {
+            margin-top: 0;
+            letter-spacing: 1px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        /* Стили кнопок */
+        .no { 
+            background: rgba(255, 255, 255, 0.2); 
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .no:hover { background: rgba(255, 255, 255, 0.4); }
+
+        .yes { 
+            background: #ff4d4d; 
+            color: white; 
+        }
+        .yes:hover { background: #ff3333; transform: translateY(-2px); }
+
+        .open-btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            background: white;
+            color: #333;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+<button class="open-btn" onclick="openModal()">Открыть выбор</button>
+
+<div class="overlay" id="overlay" onclick="outsideClick(event)">
+    <div class="modal">
+        <h3>ОБДУМАЙ, БРАТ</h3>
+        <p>Ты реально хочешь продолжить?</p>
+
+        <div class="buttons">
+            <button class="no" onclick="closeModal()">Дыа, давай</button>
+            <button class="yes" onclick="closeModal()">Лучше посплю!</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const overlay = document.getElementById("overlay");
+
+    function openModal() {
+        overlay.style.display = "flex";
+    }
+
+    function closeModal() {
+        overlay.style.display = "none";
+    }
+
+    function outsideClick(e) {
+        if (e.target.id === "overlay") {
+            closeModal();
+        }
+    }
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") {
+            closeModal();
+        }
+    });
+</script>
+
+</body>
+</html>
